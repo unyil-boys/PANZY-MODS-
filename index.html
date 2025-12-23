@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PANZY MODS</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{box-sizing:border-box;font-family:'Poppins', Arial, sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{margin:0;min-height:100vh;background:url('https://files.catbox.moe/dd4sum.jpg') center/cover no-repeat fixed;color:#fff;overflow-x:hidden;position:relative;transition:background 0.5s;}
+body::before{content:'';position:fixed;inset:0;background:linear-gradient(135deg, rgba(10,26,58,0.85), rgba(59,29,92,0.85));z-index:-1;transition:background 0.5s;}
+header{padding:50px 20px;text-align:center;position:relative;}
+header .title-box{display:inline-block;padding:25px 40px;background:rgba(0,0,0,0.45);border:3px solid #ff3d3d;border-radius:15px;box-shadow:0 0 50px rgba(255,61,61,0.8);}
+header h1{font-size:3em;margin:0;letter-spacing:3px;background:linear-gradient(90deg,#ff0000,#ff00ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 35px rgba(255,0,0,0.9),0 0 55px rgba(255,0,255,0.8);font-family:'Creepster', cursive;}
+header p{margin-top:12px;font-size:1.2em;opacity:0.95;letter-spacing:1px;color:#ff8c8c;text-shadow:0 0 14px rgba(255,140,140,0.7);font-family:'Courier New', monospace;}
+.container{max-width:1100px;margin:auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+.card{border-radius:18px;padding:22px;box-shadow:0 15px 40px rgba(0,0,0,0.35);transition:transform 0.3s, box-shadow 0.3s;position:relative;cursor:pointer;}
+.card h2{margin-top:0;margin-bottom:14px;font-size:1.3em;letter-spacing:1px;text-transform:uppercase;text-shadow:0 0 28px rgba(255,140,140,0.6);}
+ul{list-style:none;padding-left:0;margin:0;max-height:0;overflow:hidden;transition:max-height 0.6s ease;}
+ul li{padding:12px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,0.12);font-size:0.97em;letter-spacing:0.4px;text-shadow:0 0 8px rgba(0,0,0,0.45);border-radius:8px;transition:all 0.3s ease;}
+ul li span{display:flex;align-items:center;gap:8px;}
+ul li:hover{transform:translateX(6px);text-shadow:0 0 16px rgba(255,255,255,0.95);}
+.price{color:#ffe082;font-weight:700;padding:5px 12px;border-radius:999px;font-size:0.85em;box-shadow:0 0 16px rgba(255,216,107,0.6);transition:all 0.3s ease;}
+ul li:hover .price{transform:scale(1.2);}
+button{background:linear-gradient(135deg, #ff0000, #ff00ff);border:none;padding:8px 20px;border-radius:999px;color:white;font-size:0.85em;font-weight:700;letter-spacing:0.6px;cursor:pointer;box-shadow:0 0 22px rgba(255,0,255,0.8);transition:all 0.3s ease;animation:glow 2s infinite alternate;}
+button:hover{transform:scale(1.2) rotate(-2deg);box-shadow:0 0 48px rgba(255,0,255,1);}
+@keyframes glow{0%{box-shadow:0 0 22px rgba(255,0,255,0.8);}100%{box-shadow:0 0 48px rgba(255,0,255,1);}}
+footer{text-align:center;padding:20px;opacity:0.65;font-size:0.85em;letter-spacing:0.4px;}
+.shooting-star{position:fixed;top:-10vh;width:2px;height:140px;background:linear-gradient(180deg,#fff,transparent);filter:drop-shadow(0 0 10px #ff00ff);transform:rotate(25deg);animation:shoot linear infinite;pointer-events:none;}
+@keyframes shoot{0%{transform:translateY(-20vh) rotate(25deg);opacity:0}10%{opacity:1}100%{transform:translateY(140vh) rotate(25deg);opacity:0}}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.75);display:flex;justify-content:center;align-items:center;z-index:999;display:none;}
+.modal-content{background:#111;padding:30px;border-radius:15px;text-align:center;position:relative;box-shadow:0 0 30px rgba(255,255,255,0.3);}
+.modal-content img{max-width:250px;border-radius:12px;}
+.modal-content button{margin-top:15px;}
+.modal-close{position:absolute;top:10px;right:15px;font-size:1.5em;color:#fff;background:none;border:none;cursor:pointer;}
+.icon{margin-right:10px;color:#fff;}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+<div class="title-box">
+<h1 id="vipTitle">@PANZY MODS</h1>
+<p id="typingText"></p>
+</div>
+</header>
+<div class="container" id="productContainer">
+</div>
+<div class="modal" id="qrisModal">
+<div class="modal-content">
+<button class="modal-close" onclick="closeModal()">&times;</button>
+<h2>SILAHKAN SCAN QRIS UNTUK MELAKUKAN PEMBAYARAN</h2>
+<img src="https://files.catbox.moe/mr2gt8.jpg" id="qrisImage" alt="QRIS">
+<button id="confirmPayment">KONFIRMASI PEMBAYARAN MU</button>
+</div>
+</div>
+<footer>© 2024 Panzy Mods • All Rights Reserved</footer>
+<script>
+const colors=['#ff6d6d','#6dffb8','#6d9fff','#ff6dd9','#ffe36d','#6dfff0','#ff966d'];
+const productData = [
+  {listName:'LIST XIT FILE AIMLOCK HEAD VIP', icon:'fa-solid fa-bullseye', items:[
+    {name:'AIMLOCK HEAD NORECOIL', price:'10K'},
+    {name:'AIMLOCK LOCK BODY', price:'10K'},
+    {name:'AIMLOCK HEAD 80%', price:'15K'},
+    {name:'AIMLOCK HEAD 90%', price:'25K'},
+    {name:'AIMLOCK HEAD 95%', price:'35K'},
+    {name:'AIMLOCK SUPER INFINITY', price:'50K'}]},
+  {listName:'LIST XIT FILE AIMBOT VIP', icon:'fa-solid fa-crosshairs', items:[
+    {name:'AIMBOT NORECOIL', price:'10K'},
+    {name:'AIMBOT NEURO', price:'15K'},
+    {name:'AIMBOT DRAGSHOT', price:'20K'},
+    {name:'AIMBOT FFH4X', price:'25K'},
+    {name:'AIMBOT EXTRAME 98%', price:'35K'},
+    {name:'AIMBOT DRAG SUPER', price:'50K'}]},
+  {listName:'LIST XIT FILE BRUTALY', icon:'fa-solid fa-fire', items:[
+    {name:'MAGIC BULLET 600%', price:'40K'},
+    {name:'DATA LEHER HS', price:'55K'},
+    {name:'DATA DADA HS', price:'100K'},
+    {name:'DATA BODY HEADSHOT', price:'75K'},
+    {name:'DATA DRAG HEADSHOT', price:'65K'}]},
+  {listName:'LIST DATA HOLOGRAM', icon:'fa-solid fa-cube', items:[
+    {name:'GLOWAL MINI', price:'10K'},
+    {name:'WALLHACK', price:'25K'},
+    {name:'HOLOGRAM SENJATA', price:'20K'},
+    {name:'GRAFIK MC ALL MAP', price:'15K'},
+    {name:'HOLOGRAM ALL CHARACTER', price:'15K'},
+    {name:'HOLOGRAM 3D HTTPS', price:'10K'},
+    {name:'HOLO 3D ALLCHAR', price:'15K'}]},
+  {listName:'LIST PANEL / INJECTOR', icon:'fa-solid fa-cogs', items:[
+    {name:'APP SENSIXITER', price:'10K'},
+    {name:'INJEC PANZY MODS V1', price:'30K'},
+    {name:'INJECT CSX BRUTALY', price:'50K'}]},
+  {listName:'LIST MOD MENU MOBELA', icon:'fa-solid fa-gamepad', items:[
+    {name:'3 DAY ', price:'45K'},
+        {name:'14 DAY ', price:'75K'},
+    {name:'PERMANEN + CREATE KEY SEPUASNYA', price:'300K'}]}
+];
+
+const container=document.getElementById('productContainer');
+const modal=document.getElementById('qrisModal');
+const qrisImage=document.getElementById('qrisImage');
+const confirmPaymentBtn=document.getElementById('confirmPayment');
+let currentItem=null;
+
+function closeModal(){
+  modal.style.display='none';
+  currentItem=null;
+}
+
+productData.forEach((listData,index)=>{
+  const card=document.createElement('div');
+  card.className='card';
+  card.style.background=colors[index%colors.length];
+  const h2=document.createElement('h2');
+  h2.innerHTML=`<i class='icon ${listData.icon}'></i> ${listData.listName}`;
+  card.appendChild(h2);
+  const ul=document.createElement('ul');
+  listData.items.forEach((item,i)=>{
+    const li=document.createElement('li');
+    li.textContent=item.name+' '; 
+    li.dataset.name=item.name;
+    li.dataset.price=item.price;
+    li.style.background=colors[i % colors.length];
+    li.style.color='#000';
+    li.style.fontWeight='600';
+    const span=document.createElement('span');
+    span.className='price';
+    span.textContent=item.price;
+    li.appendChild(span);
+    const btn=document.createElement('button');
+    btn.textContent='ORDER';
+    btn.onmouseover=()=>{btn.style.background=`linear-gradient(135deg,${colors[Math.floor(Math.random()*colors.length)]},${colors[Math.floor(Math.random()*colors.length)]})`;};
+    btn.onclick=(e)=>{
+      e.stopPropagation();
+      currentItem=item;
+      modal.style.display='flex';
+    };
+    li.appendChild(btn);
+    ul.appendChild(li);
+  });
+  card.appendChild(ul);
+  card.onclick=()=>{ul.style.maxHeight=(ul.style.maxHeight&&ul.style.maxHeight!="0px")?"0px":ul.scrollHeight+"px";};
+  container.appendChild(card);
+});
+
+confirmPaymentBtn.onclick=()=>{
+  if(!currentItem) return;
+  const date=new Date();
+  const formattedDate=`${date.getDate()}/${date.getMonth()+1}/${date.getFullYear()} ${date.getHours()}:${date.getMinutes()}`;
+  const message=`🔥 *Pembayaran Terkonfirmasi* 🔥\n\nSaya telah melakukan pembayaran untuk item: *${currentItem.name}*\nHarga: *${currentItem.price}*\nTanggal: ${formattedDate}\n\nMohon kirimkan item yang dibeli. Terima kasih! 🙏`;
+  const whatsappNumber='6282128609801';
+  window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank');
+  closeModal();
+}
+
+for(let i=0;i<40;i++){
+  const s=document.createElement('div');
+  s.className='shooting-star';
+  s.style.left=Math.random()*100+'%';
+  s.style.height=80+Math.random()*180+'px';
+  s.style.animationDuration=2.5+Math.random()*5+'s';
+  s.style.animationDelay=Math.random()*5+'s';
+  document.body.appendChild(s);
+}
+
+const text="WELCOME TO WEBSITE RESMI PANZY MODS";
+let index=0;
+function typeText(){
+  if(index<text.length){
+    document.getElementById('typingText').innerHTML+=text.charAt(index);
+    index++;
+    setTimeout(typeText,100);
+  }
+}
+typeText();
+</script>
+</body>
+</html>
